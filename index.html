@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>工作伙伴 · 应用图标与声光精灵 IP 方案总览</title>
+<link rel="icon" type="image/png" href="assets/icon/favicon-32.png" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F5F6FA;
+    --surface: #FFFFFF;
+    --surface-2: #F7F8FC;
+    --surface-3: #EEF0F8;
+    --border: rgba(23, 0, 87, 0.08);
+    --border-strong: rgba(23, 0, 87, 0.14);
+    --ink: #170057;
+    --text: #1E1B3A;
+    --muted: #62667D;
+    --accent: #5C68FF;
+    --accent-soft: rgba(92, 104, 255, 0.10);
+    --shadow-sm: 0 2px 10px rgba(23, 0, 87, 0.04);
+    --shadow-md: 0 12px 34px rgba(23, 0, 87, 0.07);
+    --shadow-lg: 0 22px 54px rgba(23, 0, 87, 0.12);
+    --nav-bg: rgba(245, 246, 250, 0.82);
+  }
+  body.dark {
+    --bg: #0E1019;
+    --surface: #171926;
+    --surface-2: #1D2030;
+    --surface-3: #25293D;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --ink: #F2F4FF;
+    --text: #E6E8F6;
+    --muted: #989DB7;
+    --accent: #7884FF;
+    --accent-soft: rgba(120, 132, 255, 0.16);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.50);
+    --nav-bg: rgba(14, 16, 25, 0.82);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background .25s ease, color .25s ease;
+  }
+
+  /* Sticky Nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .brand small { font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 2px; }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px; transition: all .16s;
+  }
+  .nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .pill-btn {
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 500;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all .16s;
+  }
+  .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Layout */
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px 80px; }
+  section { padding-top: 56px; }
+  .sec-head { margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .sec-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .sec-title { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  .sec-desc { font-size: 14.5px; color: var(--muted); margin-top: 6px; max-width: 720px; }
+
+  /* Hero */
+  .hero {
+    margin-top: 28px;
+    background: radial-gradient(120% 140% at 12% 0%, rgba(92,104,255,0.13) 0%, rgba(124,242,240,0.06) 45%, transparent 72%), var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 44px 44px 40px;
+    box-shadow: var(--shadow-md);
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 36px; font-weight: 700; color: var(--ink); line-height: 1.2; letter-spacing: -0.025em; }
+  .hero-lead { font-size: 15px; color: var(--muted); margin-top: 14px; line-height: 1.72; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
+  .metric {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+  }
+  .metric strong { display: block; font-size: 20px; color: var(--ink); font-weight: 700; }
+  .metric span { font-size: 11.5px; color: var(--muted); }
+
+  .hero-stage {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 24px;
+    padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 22px;
+  }
+  .hero-app-wrap { display: flex; align-items: center; gap: 22px; }
+  .hero-app-icon {
+    width: 144px; height: 144px;
+    filter: drop-shadow(0 16px 32px rgba(23, 0, 87, 0.24));
+    transition: transform .25s ease;
+  }
+  .hero-app-icon:hover { transform: scale(1.05); }
+  .hero-app-meta strong { display: block; font-size: 18px; color: var(--ink); }
+  .hero-app-meta p { font-size: 12.5px; color: var(--muted); margin-top: 4px; max-width: 210px; }
+  .hero-spirits-row {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; width: 100%;
+    padding-top: 18px; border-top: 1px solid var(--border);
+  }
+  .mini-spirit { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .mini-spirit img {
+    width: 58px; height: 58px; border-radius: 50%; background: #fff;
+    box-shadow: 0 4px 14px rgba(23,0,87,0.08); border: 1px solid rgba(23,0,87,0.06);
+    transition: transform .2s;
+  }
+  .mini-spirit:hover img { transform: translateY(-3px) scale(1.08); }
+  .mini-spirit span { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 26px; box-shadow: var(--shadow-sm);
+  }
+  .two-col { display: grid; grid-template-columns: 1.12fr 1fr; gap: 20px; align-items: stretch; }
+
+  /* Icon Section */
+  .evolution-row {
+    background: var(--surface-2); border-radius: 18px; padding: 26px 20px;
+    display: flex; align-items: center; justify-content: space-around; gap: 16px; flex-wrap: wrap;
+  }
+  .evo-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .evo-item img.old { width: 96px; height: 96px; border-radius: 22px; opacity: 0.92; box-shadow: 0 6px 18px rgba(23,0,87,0.14); }
+  .evo-item img.new-sq { width: 148px; height: 148px; filter: drop-shadow(0 12px 24px rgba(23,0,87,0.22)); }
+  .evo-item img.new-cir { width: 132px; height: 132px; filter: drop-shadow(0 10px 22px rgba(23,0,87,0.18)); }
+  .evo-item span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .evo-arrow { font-size: 26px; color: var(--accent); font-weight: 700; opacity: .7; }
+
+  .beats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+  .beat {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+  }
+  .beat .time { font-size: 11px; font-weight: 600; color: var(--accent); }
+  .beat strong { display: block; font-size: 13px; color: var(--ink); margin: 3px 0; }
+  .beat p { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+  .sizes-box {
+    margin-top: 18px; background: var(--surface-2); border-radius: 16px; padding: 18px 20px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .sz { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+  .browser-chip {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px;
+    padding: 7px 12px; display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500;
+  }
+  .browser-chip img { width: 18px; height: 18px; }
+
+  .qa-sheet-wrap { margin-top: 16px; }
+  .qa-sheet-wrap img {
+    width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; cursor: zoom-in;
+  }
+
+  /* 6 Spirits Grid */
+  .spirit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .spirit-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 24px 22px 20px; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .spirit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .spirit-stage {
+    width: 176px; height: 176px; border-radius: 50%; background: #fff;
+    box-shadow: 0 10px 28px rgba(23,0,87,0.09); border: 1px solid rgba(23,0,87,0.06);
+    margin-bottom: 18px;
+  }
+  .spirit-foot {
+    width: 100%; border-top: 1px solid var(--border); padding-top: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .spirit-tiny {
+    width: 40px; height: 40px; border-radius: 50%; background: #fff; flex-shrink: 0;
+    border: 1px solid rgba(23,0,87,0.08);
+  }
+  .spirit-info { flex: 1; min-width: 0; }
+  .spirit-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spirit-name-row strong { font-size: 16px; color: var(--ink); }
+  .spirit-en { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+  .color-tag {
+    margin-left: auto; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 5px; background: var(--surface-2); color: var(--muted);
+  }
+  .color-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .spirit-motion { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+  /* DIY Grid */
+  .diy-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .diy-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px 12px; text-align: center; box-shadow: var(--shadow-sm);
+    transition: transform .18s;
+  }
+  .diy-item:hover { transform: translateY(-3px); }
+  .diy-item img {
+    width: 100%; max-width: 136px; aspect-ratio: 1; border-radius: 50%; background: #fff;
+    border: 1px solid rgba(23,0,87,0.06); margin: 0 auto 10px; display: block;
+  }
+  .diy-item strong { display: block; font-size: 14px; color: var(--ink); }
+  .diy-item span { font-size: 11.5px; color: var(--muted); }
+  .cta-link {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 12px;
+    font-size: 13px; font-weight: 500; transition: opacity .15s;
+  }
+  .cta-link:hover { opacity: .9; }
+
+  /* Real-Context Product Simulation */
+  .sim-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: start; }
+  .app-window {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    overflow: hidden; box-shadow: var(--shadow-md);
+  }
+  .win-bar {
+    height: 40px; background: var(--surface-3); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; padding: 0 14px; gap: 12px;
+  }
+  .traffic { display: flex; gap: 6px; }
+  .traffic span { width: 10px; height: 10px; border-radius: 50%; }
+  .traffic span:nth-child(1) { background: #FF5F56; }
+  .traffic span:nth-child(2) { background: #FFBD2E; }
+  .traffic span:nth-child(3) { background: #27C93F; }
+  .win-tab {
+    background: var(--surface); height: 28px; margin-top: 12px; border-radius: 8px 8px 0 0;
+    padding: 0 12px; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500;
+  }
+  .win-tab img { width: 16px; height: 16px; }
+  .win-url { margin-left: auto; font-size: 11.5px; color: var(--muted); background: var(--surface); padding: 2px 12px; border-radius: 999px; }
+
+  .app-layout { display: grid; grid-template-columns: 230px 1fr; min-height: 450px; }
+  .app-sidebar { background: var(--surface-2); border-right: 1px solid var(--border); padding: 14px 12px; }
+  .sb-brand { display: flex; align-items: center; gap: 9px; padding: 2px 6px 12px; }
+  .sb-brand img { width: 28px; height: 28px; }
+  .sb-brand span { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .sb-new {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 11px; font-size: 12.5px; color: var(--text); margin-bottom: 12px;
+  }
+  .sb-label { font-size: 11px; color: var(--muted); padding: 4px 8px; }
+  .sb-agent {
+    display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 10px;
+    font-size: 12.5px; cursor: pointer; transition: background .15s;
+  }
+  .sb-agent:hover { background: var(--accent-soft); }
+  .sb-agent.active { background: var(--accent-soft); font-weight: 600; color: var(--ink); }
+  .sb-agent img { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1px solid rgba(23,0,87,0.06); }
+  .sb-agent .tag { margin-left: auto; font-size: 10.5px; color: var(--muted); font-weight: 400; }
+
+  .app-main { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; gap: 14px; text-align: center; }
+  .app-hero-av {
+    width: 72px; height: 72px; border-radius: 50%; background: #fff;
+    box-shadow: 0 8px 24px rgba(23,0,87,0.10); border: 1px solid rgba(23,0,87,0.06);
+  }
+  .app-main h3 { font-size: 23px; font-weight: 600; color: var(--ink); }
+  .app-main .sub { font-size: 12.5px; color: var(--muted); margin-top: -8px; }
+  .prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; margin-top: 4px; }
+  .prompt-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; text-align: left; font-size: 12px;
+  }
+  .prompt-card strong { display: block; color: var(--ink); font-size: 12.5px; }
+  .prompt-card span { color: var(--muted); font-size: 11px; }
+  .dmg-bar {
+    width: 100%; max-width: 420px; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 13px; padding: 11px 14px; display: flex; align-items: center; gap: 12px; text-align: left;
+  }
+  .dmg-bar img { width: 38px; height: 38px; }
+  .dmg-bar strong { display: block; font-size: 12.5px; color: var(--ink); }
+  .dmg-bar span { font-size: 11px; color: var(--muted); }
+  .dmg-btn { margin-left: auto; font-size: 11.5px; border: 1px solid var(--border-strong); background: var(--surface); padding: 5px 10px; border-radius: 8px; color: var(--text); }
+
+  /* Feishu + Dock Column */
+  .side-stack { display: flex; flex-direction: column; gap: 18px; }
+  .feishu-card {
+    background: linear-gradient(180deg, rgba(92,104,255,0.14) 0%, var(--surface) 38%);
+    border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-sm);
+  }
+  .fs-head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .fs-head img { width: 72px; height: 72px; filter: drop-shadow(0 8px 16px rgba(23,0,87,0.20)); }
+  .fs-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+  .fs-bio { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .fs-tags { display: flex; gap: 6px; margin-top: 7px; }
+  .fs-tags span { font-size: 10.5px; background: var(--surface-3); color: var(--muted); padding: 2px 7px; border-radius: 5px; }
+  .fs-chat {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .fs-chat img { width: 44px; height: 44px; flex-shrink: 0; }
+  .fs-chat strong { font-size: 14px; color: var(--ink); }
+  .fs-chat p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .dock-card {
+    background: #131520; color: #ECEFFA; border-radius: 22px; padding: 22px;
+    border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow-md);
+  }
+  .dock-card h4 { font-size: 13px; font-weight: 600; opacity: .85; margin-bottom: 14px; }
+  .dock-tray {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 12px 16px; border-radius: 22px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.14);
+  }
+  .dock-ph { width: 52px; height: 52px; border-radius: 13px; opacity: .9; }
+  .dock-hero { display: flex; flex-direction: column; align-items: center; }
+  .dock-hero img { width: 58px; height: 58px; transition: transform .18s ease; }
+  .dock-hero:hover img { transform: scale(1.18) translateY(-6px); }
+  .dock-dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; margin-top: 4px; }
+
+  /* Tokens & Delivery Table */
+  .swatches { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; margin-bottom: 22px; }
+  .swatch {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px; text-align: center; cursor: pointer; transition: transform .15s;
+  }
+  .swatch:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .swatch-chip { height: 42px; border-radius: 9px; margin-bottom: 8px; border: 1px solid rgba(0,0,0,0.06); }
+  .swatch strong { display: block; font-size: 12px; color: var(--ink); }
+  .swatch code { font-size: 10.5px; color: var(--muted); }
+
+  .deliver-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+  }
+  .deliver-table th, .deliver-table td {
+    padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .deliver-table th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+  .deliver-table tr:last-child td { border-bottom: none; }
+  .path-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    background: var(--surface-2); padding: 2px 7px; border-radius: 6px; color: var(--accent);
+    display: inline-block;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(10,12,24,.82); z-index: 999;
+    display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #170057; color: #fff; padding: 9px 18px; border-radius: 999px;
+    font-size: 13px; opacity: 0; pointer-events: none; transition: all .22s; z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1024px) {
+    .hero, .two-col, .sim-grid { grid-template-columns: 1fr; }
+    .diy-grid { grid-template-columns: repeat(3, 1fr); }
+    .swatches { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .hero { padding: 26px 20px; }
+    .hero h1 { font-size: 26px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .spirit-grid { grid-template-columns: 1fr; }
+    .beats { grid-template-columns: 1fr; }
+    .app-layout { grid-template-columns: 1fr; }
+    .hero-spirits-row { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#overview">
+      <img data-anim="assets/icon/square-anim.png"
+           data-static="assets/icon/square-static.png"
+           src="assets/icon/square-anim.png" alt="工作伙伴" />
+      <span>工作伙伴 <small>视觉与 IP 方案总览 · 2026-12-11</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">总览</a>
+      <a href="#app-icon">应用图标</a>
+      <a href="#spirits">声光精灵家族</a>
+      <a href="#diy">DIY 配饰</a>
+      <a href="#simulation">全场景实装</a>
+      <a href="#delivery">交付清单</a>
+      <a href="workbench.html" style="color:var(--accent);font-weight:600;">DIY 头像工作台 ↗</a>
+    </div>
+    <div class="controls">
+      <button class="pill-btn active" id="mode-btn" onclick="toggleMotion()">● 动态播放中</button>
+      <button class="pill-btn" id="theme-btn" onclick="toggleTheme()">深色模式</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- 1. HERO OVERVIEW -->
+  <section id="overview" style="padding-top: 12px;">
+    <div class="hero">
+      <div>
+        <div class="hero-badge">CRYSOUND · AI 智能体视觉系统定稿</div>
+        <h1>「工作伙伴」应用图标<br />× 声光精灵 IP 全案</h1>
+        <p class="hero-lead">
+          以 <strong>“一个平台母体 + 六位声光伙伴”</strong> 构建完整产品视觉层次：应用图标承接原飞书「深靛紫渐变 + 下端探头小灵」高辨识度基因，升级为 Q 弹史莱姆柔光果冻 2.5D 质感；旗下 6 只智能体头像共享无描边次表面散射柔光材质、深靛高光双眸与 <strong>25fps / 4.00s 同频动态体系</strong>，实现 Web 端、Mac 桌面端与飞书全端统一落地。
+        </p>
+        <div class="metrics">
+          <div class="metric"><strong>1 套</strong><span>平台主图标（静+动）</span></div>
+          <div class="metric"><strong>6 位</strong><span>声光精灵智能体</span></div>
+          <div class="metric"><strong>12 件</strong><span>柔光 DIY 配饰</span></div>
+          <div class="metric"><strong>25 fps</strong><span>4.00s 全员同频循环</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-app-wrap" style="gap:18px;flex-wrap:wrap;justify-content:center;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <img class="hero-app-icon" style="width:124px;height:124px;"
+                 src="assets/icon/square-static.png" alt="工作伙伴静态主标" />
+            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">静态主标（Mac / Web / 飞书）</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+            <img class="hero-app-icon" style="width:124px;height:124px;"
+                 data-anim="assets/icon/square-anim.png"
+                 data-static="assets/icon/square-static.png"
+                 src="assets/icon/square-anim.png" alt="工作伙伴动态主标" />
+            <span style="font-size:11.5px;color:var(--accent);font-weight:600;">动态主标（25fps Q 弹 APNG）</span>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:-6px;">
+          <strong style="font-size:15.5px;color:var(--ink);">工作伙伴 · 平台主标（静 / 动双态定稿）</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:3px;">V4-1 原版精准下端完整史莱姆 · V3 滞空圆球 × 落地 Q 弹三连回弹</p>
+        </div>
+        <div class="hero-spirits-row" id="hero-spirits"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. APP ICON EVOLUTION & MOTION -->
+  <section id="app-icon">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 · Application Icon</div>
+        <h2 class="sec-title">应用图标：原版基因传承 × Q 弹史莱姆动效</h2>
+        <p class="sec-desc">完整保留团队已有认知的原飞书「深靛紫底 + 下端萌眼小灵」构图，把扁平矢量升级为与 6 只声光精灵完全同源的柔光欧泊果冻质感；动效采用 360° 极坐标精确轮廓比映射，离地收圆、落地压扁回弹，兼顾圆角方标与飞书圆形裁切。</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3 style="font-size:16px;color:var(--ink);margin-bottom:14px;">原版 → 静态定稿 → 动态定稿全态对照</h3>
+        <div class="evolution-row" style="gap:14px;">
+          <div class="evo-item">
+            <img class="old" style="width:86px;height:86px;border-radius:20px;" src="data:image/jpeg;base64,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" alt="原版旧头像" />
+            <span>原版飞书旧头像</span>
+          </div>
+          <div class="evo-arrow">→</div>
+          <div class="evo-item">
+            <img class="new-sq" style="width:118px;height:118px;"
+                 src="assets/icon/square-static.png" alt="定稿静态方标" />
+            <span>定稿静态方标</span>
+          </div>
+          <div class="evo-item">
+            <img class="new-cir" style="width:110px;height:110px;"
+                 src="assets/icon/circle-static.png" alt="定稿静态圆标" />
+            <span>定稿静态圆标</span>
+          </div>
+          <div class="evo-item">
+            <img class="new-sq" style="width:118px;height:118px;"
+                 data-anim="assets/icon/square-anim.png"
+                 data-static="assets/icon/square-static.png"
+                 src="assets/icon/square-anim.png" alt="定稿动态方标" />
+            <span>定稿动态（25fps）</span>
+          </div>
+        </div>
+
+        <div class="beats">
+          <div class="beat"><span class="time">0.00–0.64s</span><strong>呼吸轻眨</strong><p>贴地柔弹呼吸，自然眨眼待机</p></div>
+          <div class="beat"><span class="time">0.64–1.24s</span><strong>蓄力压扁</strong><p>深度下压 sy=0.75，蓄满弹力</p></div>
+          <div class="beat"><span class="time">1.24–2.15s</span><strong>滞空圆球</strong><p>表面张力收圆变球 + 弯月笑眼 ⌒ ⌒</p></div>
+          <div class="beat"><span class="time">2.15–3.10s</span><strong>落地三连抖</strong><p>触底压扁 sy=0.73，三段布丁回弹</p></div>
+          <div class="beat"><span class="time">3.10–4.00s</span><strong>好奇归位</strong><p>微倾右望，0px 无缝闭环</p></div>
+        </div>
+
+        <div class="sizes-box">
+          <div class="sz"><img data-anim="assets/icon/square-anim.png" data-static="assets/icon/sidebar-64.png" src="assets/icon/square-anim.png" width="56" height="56" /><span>方 56px</span></div>
+          <div class="sz"><img data-anim="assets/icon/circle-anim.png" data-static="assets/icon/circle-static.png" src="assets/icon/circle-anim.png" width="56" height="56" /><span>圆 56px</span></div>
+          <div class="sz"><img src="assets/icon/favicon-32.png" width="32" height="32" /><span>32px</span></div>
+          <div class="sz"><img src="assets/icon/favicon-16.png" width="20" height="20" /><span>20px</span></div>
+          <div class="sz">
+            <div class="browser-chip">
+              <img data-anim="assets/icon/square-anim.png" data-static="assets/icon/favicon-32.png" src="assets/icon/square-anim.png" />
+              <span>工作伙伴</span><span style="opacity:.45;margin-left:6px;">×</span>
+            </div>
+            <span>浏览器标签 Favicon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3 style="font-size:16px;color:var(--ink);margin-bottom:6px;">12 关键帧物理验收图（点击放大）</h3>
+          <p style="font-size:12.5px;color:var(--muted);">512px 2× 超采样分层渲染，保留 100% 原画欧泊材质，零边缘锯齿与眼部残影。</p>
+        </div>
+        <div class="qa-sheet-wrap">
+          <img src="assets/icon/keyframes-12.png" alt="12 关键帧验收图" onclick="openLightbox(this.src)" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SIX SPIRITS FAMILY -->
+  <section id="spirits">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 · Agent Avatar IP Family</div>
+        <h2 class="sec-title">声光精灵家族：六款智能体动态头像定稿</h2>
+        <p class="sec-desc">六款独立轮廓、六色零撞车、统一视觉直径（134–145px）与圆框安全留白（≥ 8.2px）。每款均经 12–14 帧结构原画 + Colab T4 RIFE v4.25 神经网络光流 / 流体骨骼精修，输出 256×256 25fps 4.00s 无损循环 APNG。</p>
+      </div>
+    </div>
+    <div class="spirit-grid" id="spirit-grid"></div>
+  </section>
+
+  <!-- 4. DIY ACCESSORIES -->
+  <section id="diy">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 · Extensible Avatar DIY</div>
+        <h2 class="sec-title">配饰生态：12 件柔光果冻配饰与 DIY 工作台</h2>
+        <p class="sec-desc">支持为不同业务岗位智能体自由搭配棒球帽、安全帽、6+1 声像仪、测量麦、光学护目镜等 12 件同源柔光配饰，用户与开发者均可在离线工作台一键生成专属头像。</p>
+      </div>
+      <a class="cta-link" href="workbench.html" target="_blank">打开 DIY 头像工作台 ↗</a>
+    </div>
+    <div class="diy-grid" id="diy-grid"></div>
+  </section>
+
+  <!-- 5. REAL-CONTEXT SIMULATION -->
+  <section id="simulation">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 · Live Product Integration</div>
+        <h2 class="sec-title">全场景真实界面同屏联动</h2>
+        <p class="sec-desc">左侧可直接点击切换 6 位智能体，实时体验「工作伙伴」Web / Mac 主界面、飞书机器人卡片与会话列表、以及 macOS 深色 Dock 同屏联动效果。</p>
+      </div>
+    </div>
+
+    <div class="sim-grid">
+      <div class="app-window">
+        <div class="win-bar">
+          <div class="traffic"><span></span><span></span><span></span></div>
+          <div class="win-tab">
+            <img data-anim="assets/icon/square-anim.png"
+                 data-static="assets/icon/favicon-32.png"
+                 src="assets/icon/square-anim.png" />
+            <span>工作伙伴</span>
+          </div>
+          <div class="win-url">ai-poc.crysound.com</div>
+        </div>
+        <div class="app-layout">
+          <aside class="app-sidebar">
+            <div class="sb-brand">
+              <img data-anim="assets/icon/square-anim.png"
+                   data-static="assets/icon/sidebar-64.png"
+                   src="assets/icon/square-anim.png" />
+              <span>工作伙伴</span>
+            </div>
+            <div class="sb-new">✎ &nbsp;新对话</div>
+            <div class="sb-label">智能体（点击切换对话）</div>
+            <div id="sim-agent-list"></div>
+          </aside>
+          <div class="app-main">
+            <img class="app-hero-av" id="sim-hero-av" src="" alt="当前智能体" />
+            <h3>中午好，王林</h3>
+            <p class="sub" id="sim-sub">正在与 工作伙伴 对话</p>
+            <div class="prompt-grid">
+              <div class="prompt-card"><strong>整理本周周报</strong><span>根据对话与待办起草周报</span></div>
+              <div class="prompt-card"><strong>阅读飞书文档</strong><span>提炼核心要点与行动项</span></div>
+            </div>
+            <div class="dmg-bar">
+              <img data-anim="assets/icon/square-anim.png"
+                   data-static="assets/icon/macos-static.png"
+                   src="assets/icon/square-anim.png" />
+              <div>
+                <strong>工作伙伴 Mac 桌面端 v1.0.0</strong>
+                <span>Apple Silicon · 原生 AppIcon.icns</span>
+              </div>
+              <div class="dmg-btn">下载 DMG</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="feishu-card">
+          <div class="fs-head">
+            <img data-anim="assets/icon/square-anim.png"
+                 data-static="assets/icon/square-static.png"
+                 src="assets/icon/square-anim.png" alt="飞书应用图标" />
+            <div>
+              <div class="fs-title">工作伙伴</div>
+              <div class="fs-bio">AI 工作伙伴：对话、写文档、处理文件、跑自动化...</div>
+              <div class="fs-tags"><span>机器人</span><span>网页应用</span></div>
+            </div>
+          </div>
+          <div class="fs-chat">
+            <img data-anim="assets/icon/circle-anim.png"
+                 data-static="assets/icon/circle-static.png"
+                 src="assets/icon/circle-anim.png" alt="飞书圆形机器人" />
+            <div>
+              <strong>工作伙伴 <span style="font-size:10.5px;font-weight:400;opacity:.65;margin-left:4px;">机器人</span></strong>
+              <p>已为您整理好本周周报与待办事项...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-card">
+          <h4>macOS 深色 Dock 桌面实景（悬浮体验放大）</h4>
+          <div class="dock-tray">
+            <div class="dock-ph" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8);"></div>
+            <div class="dock-ph" style="background:#2A2D3D;"></div>
+            <div class="dock-hero">
+              <img data-anim="assets/icon/square-anim.png"
+                   data-static="assets/icon/macos-static.png"
+                   src="assets/icon/square-anim.png" alt="Mac Dock 图标" />
+              <div class="dock-dot"></div>
+            </div>
+            <div class="dock-ph" style="background:#F2F3F8;"></div>
+            <div class="dock-ph" style="background:linear-gradient(135deg,#34D399,#059669);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BRAND TOKENS & DELIVERY LIST -->
+  <section id="delivery">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">05 · Design System & Engineering Handoff</div>
+        <h2 class="sec-title">色彩体系与正式工程交付清单</h2>
+        <p class="sec-desc">点击任意色卡可复制色值；下方为 `04_交付/` 目录下全部可直接交接研发上线的正式资产路径。</p>
+      </div>
+    </div>
+
+    <div class="swatches" id="swatches"></div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="deliver-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">交付模块</th>
+            <th style="width:36%;">目录与关键文件</th>
+            <th style="width:24%;">技术规格</th>
+            <th style="width:22%;">推荐接入端</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>应用图标 · 母版</strong></td>
+            <td><span class="path-code">工作伙伴_应用图标_定稿_20261211/01_母版原图/</span><br />全幅 / 圆角方标 / 圆形头像</td>
+            <td>1024×1024 无损 PNG</td>
+            <td>品牌宣发 / 任意平台裁切母版</td>
+          </tr>
+          <tr>
+            <td><strong>应用图标 · Mac 端</strong></td>
+            <td><span class="path-code">.../02_Mac桌面端_icns/AppIcon.icns</span><br />工作伙伴_macOS_1024x1024.png</td>
+            <td>16–1024 全 10 档 Retina<br />Apple HIG 824/1024 安全边距</td>
+            <td>Mac 桌面端 DMG / Electron / Xcode</td>
+          </tr>
+          <tr>
+            <td><strong>应用图标 · Web/飞书</strong></td>
+            <td><span class="path-code">.../03_Web与飞书/</span><br />favicon.ico · sidebar-64x64.png · 飞书应用图标_512x512.png</td>
+            <td>16/32/48 三合一 ICO<br />16–512px 全套 + 180px Touch</td>
+            <td>ai-poc.crysound.com · 飞书开放平台</td>
+          </tr>
+          <tr>
+            <td><strong>应用图标 · 动态</strong></td>
+            <td><span class="path-code">.../04_动态图标_APNG/</span><br />256 圆角/圆形/满幅 · 512 满幅 · 预览 GIF</td>
+            <td>25fps · 100 帧 · 4.00s 无缝循环<br />360° 极坐标圆球 + 落地三连抖</td>
+            <td>Web 侧边栏 / 启动页 / 汇报展示</td>
+          </tr>
+          <tr>
+            <td><strong>声光精灵 · 动态头像</strong></td>
+            <td><span class="path-code">声光精灵_定稿_20261211/01_动态头像_APNG/</span><br />回音 · 环环 · 闪闪 · 游音 · 叠影 · 浮光 .png</td>
+            <td>256×256 · 25fps · 4.00s 同频<br />视觉直径 134–145px 归一化</td>
+            <td>智能体列表 / 对话页动态头像</td>
+          </tr>
+          <tr>
+            <td><strong>声光精灵 · 静态 & DIY</strong></td>
+            <td><span class="path-code">声光精灵_定稿_20261211/02_静态标准版_PNG/</span><br /><span class="path-code">.../03_DIY头像工作台/声光精灵头像工作台.html</span></td>
+            <td>512×512 高清静图<br />12 件配饰离线 DIY 导出</td>
+            <td>默认静态回退 / 岗位自定义头像</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="放大预览" />
+</div>
+<div class="toast" id="toast">已复制色值</div>
+
+<script>
+const SPIRITS = [
+  { name:"回音", en:"Echo",  role:"工作伙伴",         badge:"默认", color:"柔雾薰衣草紫", hex:"#A59BFF", diy:"声波棒球帽 · 职场领航",   motion:"侧听招手、自由抬手挥动 + 弯月眼欢呼跳" },
+  { name:"环环", en:"Halo",  role:"管理周报与调度官", badge:"",     color:"清透冰湖青蓝", hex:"#4BE0EA", diy:"护目镜 · 秩序调度官",     motion:"抬手拨动头顶光环 + 蓄力回弹轻跳" },
+  { name:"闪闪", en:"Spark", role:"海外销售顾问",     badge:"",     color:"暖桃珊瑚粉",   hex:"#FF927E", diy:"渐变墨镜 · 活力外联",     motion:"萌耳蓄力跃起、俏皮眨眼 + 伴闪星芒" },
+  { name:"游音", en:"Drift", role:"售前方案工程师",   badge:"",     color:"冰川天蓝渐紫", hex:"#769DFF", diy:"胶囊测量麦 · 专业声学",   motion:"逆时针贴壁游完一圈 + 尾尖弹性回弹弯月眨眼" },
+  { name:"叠影", en:"Fold",  role:"k8s 排障小哥",     badge:"",     color:"奶黄暖橘双色", hex:"#FFC45C", diy:"安全帽额灯 · 现场排障",   motion:"双枕碰肩推挤互动 + 头顶躲猫猫笑眼" },
+  { name:"浮光", en:"Duet",  role:"我的周报润色助手", badge:"",     color:"珍珠虹彩冰白", hex:"#A8D4FF", diy:"6+1 声像仪 · 灵感捕捉",   motion:"轻手垫蓝珠压扁回弹 + 笑眼高抛接球" }
+];
+
+const SWATCHES = [
+  { name:"品牌深靛", hex:"#170057" },
+  { name:"主标紫蓝", hex:"#5644E6" },
+  { name:"电光蓝紫", hex:"#5C68FF" },
+  { name:"回音紫",   hex:"#A59BFF" },
+  { name:"环环青",   hex:"#4BE0EA" },
+  { name:"闪闪桃",   hex:"#FF927E" },
+  { name:"游音蓝",   hex:"#769DFF" },
+  { name:"叠影金",   hex:"#FFC45C" },
+  { name:"浮光欧泊", hex:"#DCEEFF" }
+];
+
+let isAnimated = true;
+let activeAgent = 0;
+
+function spiritSrc(s) {
+  const slug = s.en.toLowerCase();
+  return isAnimated
+    ? `assets/spirits/anim/${slug}.png`
+    : `assets/spirits/static/${slug}.png`;
+}
+
+function renderAll() {
+  // Swap global data-anim / data-static images
+  document.querySelectorAll("img[data-anim]").forEach(img => {
+    img.src = isAnimated ? img.dataset.anim : img.dataset.static;
+  });
+
+  // Hero 6 spirits strip
+  document.getElementById("hero-spirits").innerHTML = SPIRITS.map(s => `
+    <div class="mini-spirit">
+      <img src="${spiritSrc(s)}" alt="${s.name}" />
+      <span>${s.name}</span>
+    </div>
+  `).join("");
+
+  // Section 3: 6 Spirits cards
+  document.getElementById("spirit-grid").innerHTML = SPIRITS.map(s => `
+    <article class="spirit-card">
+      <img class="spirit-stage" src="${spiritSrc(s)}" alt="${s.name}" />
+      <div class="spirit-foot">
+        <img class="spirit-tiny" src="${spiritSrc(s)}" alt="" />
+        <div class="spirit-info">
+          <div class="spirit-name-row">
+            <strong>${s.name}</strong>
+            <span class="spirit-en">${s.en}</span>
+            <span class="color-tag"><i class="color-dot" style="background:${s.hex}"></i>${s.color}</span>
+          </div>
+          <p class="spirit-motion">${s.motion}</p>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  // Section 4: DIY cards
+  document.getElementById("diy-grid").innerHTML = SPIRITS.map(s => `
+    <div class="diy-item">
+      <img src="assets/spirits/diy/${s.en.toLowerCase()}.png" alt="${s.name} DIY" />
+      <strong>${s.name}</strong>
+      <span>${s.diy}</span>
+    </div>
+  `).join("");
+
+  // Section 5: Live sidebar simulation
+  document.getElementById("sim-agent-list").innerHTML = SPIRITS.map((s, i) => `
+    <div class="sb-agent ${i === activeAgent ? "active" : ""}" onclick="selectAgent(${i})">
+      <img src="${spiritSrc(s)}" alt="${s.name}" />
+      <span>${s.role}</span>
+      ${s.badge ? `<span class="tag">${s.badge}</span>` : ""}
+    </div>
+  `).join("");
+  const cur = SPIRITS[activeAgent];
+  document.getElementById("sim-hero-av").src = spiritSrc(cur);
+  document.getElementById("sim-sub").textContent = `正在与 ${cur.role}（${cur.name}）对话`;
+}
+
+function selectAgent(i) { activeAgent = i; renderAll(); }
+
+function toggleMotion() {
+  isAnimated = !isAnimated;
+  const btn = document.getElementById("mode-btn");
+  btn.classList.toggle("active", isAnimated);
+  btn.textContent = isAnimated ? "● 动态播放中" : "○ 静态预览中";
+  renderAll();
+}
+
+function toggleTheme() {
+  const dark = document.body.classList.toggle("dark");
+  document.getElementById("theme-btn").textContent = dark ? "浅色模式" : "深色模式";
+}
+
+function openLightbox(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function copyHex(hex, name) {
+  if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+  const t = document.getElementById("toast");
+  t.textContent = `已复制 ${name} ${hex}`;
+  t.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+document.getElementById("swatches").innerHTML = SWATCHES.map(c => `
+  <div class="swatch" onclick="copyHex('${c.hex}','${c.name}')">
+    <div class="swatch-chip" style="background:${c.hex}"></div>
+    <strong>${c.name}</strong>
+    <code>${c.hex}</code>
+  </div>
+`).join("");
+
+renderAll();
+</script>
+</body>
+</html>
